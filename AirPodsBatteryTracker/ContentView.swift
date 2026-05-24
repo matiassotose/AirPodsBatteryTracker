@@ -28,6 +28,7 @@ struct ContentView: View {
                     trackingSection
                     batteryCards
                     refreshButton
+                    bluetoothDiagnosticsLink
                     simulatedDataNote
                 }
                 .padding(.horizontal, 16)
@@ -112,6 +113,18 @@ struct ContentView: View {
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 2)
+    }
+
+    private var bluetoothDiagnosticsLink: some View {
+        NavigationLink {
+            BluetoothDiagnosticsView()
+        } label: {
+            Label(String(localized: "diagnostics.title"), systemImage: "antenna.radiowaves.left.and.right")
+                .font(.caption.weight(.semibold))
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.small)
     }
 }
 
