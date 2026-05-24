@@ -11,7 +11,7 @@ struct AirPodBatteryInfo: Identifiable, Equatable {
 
     var batteryDisplayText: String {
         guard let batteryPercentage else {
-            return "Sin datos"
+            return String(localized: "battery.no_data")
         }
 
         return "\(batteryPercentage)%"
@@ -41,11 +41,11 @@ enum AirPodSide: String, CaseIterable {
     var displayName: String {
         switch self {
         case .left:
-            return "AirPod izquierdo"
+            return String(localized: "airpod.left")
         case .right:
-            return "AirPod derecho"
+            return String(localized: "airpod.right")
         case .`case`:
-            return "Estuche"
+            return String(localized: "airpod.case")
         }
     }
 
@@ -69,11 +69,11 @@ enum ChargingState: String {
     var displayName: String {
         switch self {
         case .charging:
-            return "Cargando"
+            return String(localized: "charging_state.charging")
         case .discharging:
-            return "Descargando"
+            return String(localized: "charging_state.discharging")
         case .unknown:
-            return "Desconocido"
+            return String(localized: "charging_state.unknown")
         }
     }
 

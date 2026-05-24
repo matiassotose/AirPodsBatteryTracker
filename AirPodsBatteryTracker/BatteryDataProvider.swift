@@ -1,37 +1,69 @@
 import Foundation
 
-protocol BatteryDataProvider {
+protocol BatteryDataProvider: AnyObject {
     func fetchBatteryInfo() -> [AirPodBatteryInfo]
 }
 
-struct MockBatteryDataProvider: BatteryDataProvider {
+final class MockBatteryDataProvider: BatteryDataProvider {
+    private var step = 0
+    private let leftSequence = [76, 75, 74, 75, 76, 77, 78, 79, 80, 80, 81, 82]
+    private let rightSequence = [84, 83, 82, 82, 82, 82, 81, 80, 80, 80, 81, 82]
+    private let caseSequence = [56, 55, 54, 53, 54, 56, 59, 62, 65, 68, 72, 76]
+
     func fetchBatteryInfo() -> [AirPodBatteryInfo] {
         let now = Date()
+        let index = step % leftSequence.count
+        step += 1
+
+        let leftPercentage = leftSequence[index]
+        let rightPercentage = rightSequence[index]
 
         return [
             AirPodBatteryInfo(
                 side: .left,
-                batteryPercentage: Int.random(in: 72...86),
-                chargingState: .discharging,
+                batteryPercentage: leftPercentage,
+                chargingState: leftChargingState(for: index),
                 lastUpdated: now
             ),
             AirPodBatteryInfo(
                 side: .right,
-                batteryPercentage: Int.random(in: 72...86),
-                chargingState: .discharging,
+                batteryPercentage: rightPercentage,
+                chargingState: rightChargingState(for: index),
                 lastUpdated: now
             ),
             AirPodBatteryInfo(
-                side: .case,
-                batteryPercentage: Int.random(in: 40...100),
-                chargingState: Bool.random() ? .charging : .unknown,
+                side: .`case`,
+                batteryPercentage: caseSequence[index],
+                chargingState: index < 3 ? .discharging : .charging,
                 lastUpdated: now
             )
         ]
     }
+
+    private func leftChargingState(for index: Int) -> ChargingState {
+        switch index {
+        case 0...2:
+            return .discharging
+        case 3...9:
+            return .charging
+        default:
+            return .discharging
+        }
+    }
+
+    private func rightChargingState(for index: Int) -> ChargingState {
+        switch index {
+        case 0...4:
+            return .discharging
+        case 5...10:
+            return .charging
+        default:
+            return .discharging
+        }
+    }
 }
 
-struct SystemBatteryDataProvider: BatteryDataProvider {
+final class SystemBatteryDataProvider: BatteryDataProvider {
     func fetchBatteryInfo() -> [AirPodBatteryInfo] {
         // Future experiment point:
         // iOS public APIs do not document direct access to individual AirPod
