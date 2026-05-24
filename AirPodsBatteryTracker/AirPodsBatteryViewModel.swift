@@ -21,7 +21,7 @@ final class AirPodsBatteryViewModel: ObservableObject {
     private var hasSentEqualityNotification = false
 
     init() {
-        self.provider = MockBatteryDataProvider()
+        self.provider = BatteryProviderFactory.make()
         self.notificationService = BatteryNotificationService()
         refreshBatteryData()
         refreshNotificationAuthorizationStatus()

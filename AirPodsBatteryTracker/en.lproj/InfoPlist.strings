@@ -1,0 +1,1 @@
+NSBluetoothAlwaysUsageDescription = "The app uses Bluetooth to diagnose whether nearby devices expose public battery services.";

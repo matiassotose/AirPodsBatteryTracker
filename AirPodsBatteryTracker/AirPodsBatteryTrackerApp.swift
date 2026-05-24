@@ -11,7 +11,7 @@ import SwiftUI
 struct AirPodsBatteryTrackerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(viewModel: AirPodsBatteryViewModel(provider: BatteryProviderFactory.make()))
         }
     }
 }
